@@ -597,3 +597,10 @@ html[data-theme='light'] .brand-logo.is-dark,html:not([data-theme='light']) .bra
 html.js .inf-hero~.home-sec [data-gco-tool='hub'] .gco-tool-mount:not(:has(.thub,.tstatus)){min-height:100vh}
 /* Phones up to 429 px: the headline is 3 lines in Geist Mono but 2 in the fallback font shown first, so keep room for 3 lines (no jump when the font arrives) */
 @media (max-width:429px){.inf-hero h1{min-height:3.12em}}
+
+/* Audit 3 Dec 2026: an Auto ad Google could not fill leaves an invisible frame over links (a click on "About us" did nothing);
+   hide unfilled ads, and never let ad frames scroll the page sideways */
+ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
+html{overflow-x:clip}
+/* the ad or sponsored card after a tool with no guide below it: a wide gap and a line, away from the tool buttons */
+.ad-slot.after-tool{margin-top:72px;padding-top:20px;border-top:1px dashed var(--line-strong)}

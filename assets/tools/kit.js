@@ -9,7 +9,20 @@
   var C = window.GCO || {};
   var BASE = C.base || '';
   // EDIT: bump this after changing any file in assets/tools/, so browsers fetch the new version straight away
-  var VERSION = '2026-11-03.18';
+  var VERSION = '2026-12-03.19';
+  /* The ad (or the sponsored card that replaces an unfilled one) goes after the first part of the guide, well away from the
+     tool's own buttons (audit 3 Dec 2026: right under the tool a card's big button sat 30-50 px from "Merge PDFs").
+     No guide below the tool: it stays after the tool with a wide gap and a line. */
+  function placeAd(spot, ad) {
+    var n = spot.nextElementSibling, heads = 0;
+    while (n) {
+      if (/^H[23]$/.test(n.tagName) && ++heads === 2) { n.parentNode.insertBefore(ad, n); return; }
+      n = n.nextElementSibling;
+    }
+    ad.classList.add('after-tool');
+    spot.parentNode.insertBefore(ad, spot.nextSibling);
+  }
+
   var doc = document;
   var T = window.GCOTools = window.GCOTools || {};
 
@@ -699,7 +712,7 @@
     var info = T.find(id);
     if (info && !C.isApp) {
       // an ad between the tool and the guide below it (never next to the tool's buttons)
-      if (C.adSlot) { var ad = C.adSlot('in-article', (C.ads || {}).inArticle); if (ad) spot.parentNode.insertBefore(ad, spot.nextSibling); }
+      if (C.adSlot) { var ad = C.adSlot('in-article', (C.ads || {}).inArticle); if (ad) placeAd(spot, ad); }
       related(page, info);
       structured(info);
     }
@@ -920,7 +933,7 @@
       page.__mounted = false; spot.innerHTML = '';
       inline(page, info.id);
     }, 12000);
-    if (C.adSlot) { var ad = C.adSlot('in-article', (C.ads || {}).inArticle); if (ad) spot.parentNode.insertBefore(ad, spot.nextSibling); }
+    if (C.adSlot) { var ad = C.adSlot('in-article', (C.ads || {}).inArticle); if (ad) placeAd(spot, ad); }
     related(page, info);
     structured(info);
   }

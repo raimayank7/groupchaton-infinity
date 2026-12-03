@@ -439,3 +439,6 @@ html[data-theme='dark'] .tool-app,html[data-theme='black'] .tool-app{--t-red:#f8
 .ttz-row.is-night{opacity:1}
 .ttz-row.is-night .ttz-time b{color:var(--muted)}
 @media (max-width:380px){.tool-app .ty-k small{display:none}.tool-app .ty-k{letter-spacing:-.03em}}
+
+/* Audit 3 Dec 2026: a tick box with its words is a 40 px tall tap target (Redact PDF had 24 px) */
+.tool-app label:has(>input[type='checkbox']),.tool-app label:has(>input[type='radio']){display:inline-flex;align-items:center;gap:8px;min-height:40px}
