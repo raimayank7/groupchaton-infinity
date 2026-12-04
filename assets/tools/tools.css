@@ -405,6 +405,8 @@ html[data-theme='light'] :where(.tool-app) button:where(:not([class]):not([style
 .tcheck input[type='checkbox']:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .tcheck input[type='checkbox']:disabled{opacity:.45;cursor:not-allowed}
 html[data-theme='light'] .tcheck input[type='checkbox']:not(:checked){background:#d9dbe8;border-color:#b9bcd3}
+/* phones and tablets: bigger switches and a 44 px tall tap row (the whole row toggles the switch) */
+@media (pointer:coarse){.tcheck{min-height:44px;padding:2px 0}.tcheck input[type='checkbox']{width:52px;height:30px}.tcheck input[type='checkbox']::before{width:24px;height:24px}.tcheck input[type='checkbox']:checked::before{transform:translateX(22px)}}
 /* The browser's own "Choose file" button matches the others */
 .tool-app input[type='file']{max-width:100%;color:var(--muted);font:14px var(--ui)}
 .tool-app input[type='file']::file-selector-button{margin-right:10px;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(128,128,140,.4);border:1px solid color-mix(in srgb,var(--ink) 26%,transparent);background:var(--surface-2,var(--bg));background:color-mix(in srgb,var(--ink) 11%,var(--bg));color:var(--ink);font:600 13.5px var(--ui);cursor:pointer}

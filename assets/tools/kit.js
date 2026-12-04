@@ -9,7 +9,7 @@
   var C = window.GCO || {};
   var BASE = C.base || '';
   // EDIT: bump this after changing any file in assets/tools/, so browsers fetch the new version straight away
-  var VERSION = '2026-12-03.19';
+  var VERSION = '2026-12-04.20';
   /* The ad (or the sponsored card that replaces an unfilled one) goes after the first part of the guide, well away from the
      tool's own buttons (audit 3 Dec 2026: right under the tool a card's big button sat 30-50 px from "Merge PDFs").
      No guide below the tool: it stays after the tool with a wide gap and a line. */
