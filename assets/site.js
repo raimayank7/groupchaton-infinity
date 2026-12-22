@@ -244,40 +244,25 @@
       return india || !(only ? only === 'in' : INDIA_OFFER.test(k.innerHTML));
     });
   })();
-  /* GroupChatOn sites recommend each other (owner, 2026-11-02): cards for our other sites join the sponsored-card
-     rotation, labelled "From GroupChatOn"; a site never shows its own card. */
+  /* Nivesh Sahayak's own services take turns with the sponsors (owner, 2026-12-22): website designs and
+     promotion cards; India only (prices in rupees). Cards for our other websites were dropped (owner, 2026-12-22). */
   (function () {
-    var host = location.hostname.replace(/^www\./, '');
-    var FAMILY = [
-      ['infinity.groupchaton.com', 'https://infinity.groupchaton.com/', 'https://assets.infinity.groupchaton.com/assets/brand/favicon-192.png', 'Infinity',
-       '609 free tools, no sign-up', 'PDF, image, video, QR and WhatsApp tools that run in your browser. Your files never leave your device.', 'Open the free tools'],
-      ['novel.groupchaton.com', 'https://novel.groupchaton.com/', 'https://assets.groupchaton.com/assets/brand/favicon-192.png', 'GroupChatOn Novels',
-       'Read Korean web novels free', '2,000+ proofread chapters, like Trash of the Count’s Family, with new chapters every week.', 'Start reading'],
-      ['share.groupchaton.com', 'https://share.groupchaton.com/', 'https://share.groupchaton.com/brand/favicon-192.png', 'Share',
-       'Find WhatsApp groups by topic', '4,000+ groups and channels, each with its own page, safety tips and a report button.', 'Browse groups'],
-      ['toolkit.groupchaton.com', 'https://toolkit.groupchaton.com/', 'https://toolkit.groupchaton.com/brand/favicon-192.png', 'Toolkit',
-       'Free Excel & Word templates for work', 'GST invoice, stock register, attendance, salary slip and more, plus online tools that print or download in a click.', 'Open Toolkit']
-    ];
-    FAMILY.forEach(function (f) {
-      if (f[0] === host) return;
-      var d = doc.createElement('div');
-      d.setAttribute('data-label', 'From GroupChatOn');
-      d.innerHTML = '<a class="promo-ic is-mark" href="' + f[1] + '" rel="noopener" target="_blank" aria-label="' + f[3] + '"><img src="' + f[2] + '" alt="" width="72" height="72" loading="lazy"></a>' +
-        '<b class="promo-title">' + f[4] + '</b><span class="promo-line">' + f[5] + '</span>' +
-        '<a class="cta-btn" href="' + f[1] + '" rel="noopener" target="_blank">' + f[6] + ' ↗</a><small>' + f[0].replace(/^groupchaton/, 'www.groupchaton') + '</small>';
-      picks.push(d);
-    });
-    /* Website designs by Nivesh Sahayak (owner, 2026-11-05): India only (prices in rupees, Indian WhatsApp) */
     var inIndia = false;
     try { inIndia = /^Asia\/(Kolkata|Calcutta)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone); } catch (e) {}
-    if (inIndia) {
+    if (!inIndia) return;
+    [
+      ['https://designs.niveshsahayak.in/', 'https://designs.niveshsahayak.in/icons/apple-touch-icon.png', 'Website designs', 'Need a website for your business?',
+       'See live website designs for shops, clinics, CA firms and more. Made for your business from ₹1,000.', 'See the designs', 'designs.niveshsahayak.in'],
+      ['https://promo.niveshsahayak.in/', 'https://promo.niveshsahayak.in/icons/icon-192.png', 'Promote your business', 'Promote your business here',
+       'Put your business on cards like this one across our websites, seen by shop owners, traders and accountants. From ₹50 per 1,000 views.', 'See how it works', 'promo.niveshsahayak.in']
+    ].forEach(function (f) {
       var w = doc.createElement('div');
       w.setAttribute('data-label', 'From Nivesh Sahayak');
-      w.innerHTML = '<a class="promo-ic is-mark" href="https://designs.niveshsahayak.in/" rel="noopener" target="_blank" aria-label="Website designs"><img src="https://designs.niveshsahayak.in/icons/apple-touch-icon.png" alt="" width="72" height="72" loading="lazy"></a>' +
-        '<b class="promo-title">Need a website for your business?</b><span class="promo-line">See live website designs for shops, clinics, CA firms and more. Made for your business from ₹1,000.</span>' +
-        '<a class="cta-btn" href="https://designs.niveshsahayak.in/" rel="noopener" target="_blank">See the designs ↗</a><small>designs.niveshsahayak.in</small>';
+      w.innerHTML = '<a class="promo-ic is-mark" href="' + f[0] + '" rel="noopener" target="_blank" aria-label="' + f[2] + '"><img src="' + f[1] + '" alt="" width="72" height="72" loading="lazy"></a>' +
+        '<b class="promo-title">' + f[3] + '</b><span class="promo-line">' + f[4] + '</span>' +
+        '<a class="cta-btn" href="' + f[0] + '" rel="noopener" target="_blank">' + f[5] + ' ↗</a><small>' + f[6] + '</small>';
       picks.push(w);
-    }
+    });
   })();
   // ad blockers hide well-known names like promo-banner and cta-btn, so the cards are renamed
   var PICK_CLASS = { 'promo-banner': 'pk-img', 'promo-ic': 'pk-ic', 'promo-title': 'pk-title', 'promo-line': 'pk-line', 'cta-btn': 'pk-btn' };
