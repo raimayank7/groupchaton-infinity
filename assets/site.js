@@ -264,6 +264,52 @@
       picks.push(w);
     });
   })();
+  /* The master sponsor list (owner, 2026-12-27: "find solution for this so they get updated automatically"):
+     https://share.groupchaton.com/promos.json, the same list Share, Toolkit, the reading app, ShareYourGroup and every
+     Nivesh Sahayak site and program read. A sponsor added there shows here by itself, with no theme upload or site build;
+     one taken out there leaves here too. The last copy is kept in localStorage, so the cards are ready at once and still
+     show offline; a fresh copy is read at most every 20 minutes. Until the list has loaded once, the hidden gadget's
+     cards are used. Own cards (Ko-fi, WhatsApp channel, our own sites, From Nivesh Sahayak) always stay. */
+  (function () {
+    var KEY = 'gco-promos', inIndia = false, saved = null;
+    try { inIndia = /^Asia\/(Kolkata|Calcutta)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone); } catch (e) {}
+    try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+    var E = function (t) { return String(t || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+    var OWN = /ko-fi\.com|whatsapp\.com|groupchaton\.com|niveshsahayak\.in|shareyourgroup\.com/i;
+    function hrefOf(n) {   // the sponsor's own link on the card (a card may link our article first)
+      var as = n.querySelectorAll ? n.querySelectorAll('a[href]') : [];
+      for (var j = 0; j < as.length; j++) { var h = as[j].getAttribute('href'); if (/^https?:/i.test(h) && !OWN.test(h)) return h; }
+      return '';
+    }
+    function use(L) {
+      if (!L || !L.length) return;
+      var inList = {}, have = {};
+      L.forEach(function (x) { if (x && x.href) inList[x.href] = 1; });
+      for (var i = picks.length - 1; i >= 0; i--) {   // a sponsor taken out of the list leaves
+        var k = picks[i], h = hrefOf(k);
+        if (k.getAttribute('data-label') || k.hasAttribute('data-keep') || !h) continue;
+        if (!inList[h]) picks.splice(i, 1);
+      }
+      picks.forEach(function (k) { have[hrefOf(k)] = 1; });
+      L.forEach(function (x) {
+        if (!x || !x.href || x.own || x.family || have[x.href] || !(x.imgs && x.imgs.length)) return;
+        if (x.india && !inIndia) return;
+        var a = '<a href="' + E(x.href) + '" rel="sponsored noopener" target="_blank">', w = doc.createElement('div');
+        w.innerHTML = x.imgs.map(function (u) { return a + '<img class="promo-banner" src="' + E(u) + '" alt="' + E(x.title) + '" loading="lazy"></a>'; }).join('') +
+          '<b class="promo-title">' + E(x.title) + '</b><span class="promo-line">' + E(x.line) + '</span>' +
+          '<a class="cta-btn" href="' + E(x.href) + '" rel="sponsored noopener" target="_blank">' + E(x.cta || 'Learn more') + ' ↗</a>' + (x.small ? '<small>' + E(x.small) + '</small>' : '');
+        picks.push(w); have[x.href] = 1;
+      });
+    }
+    if (saved && saved.promos) use(saved.promos);
+    if (saved && saved.t && Date.now() - saved.t < 20 * 60 * 1000) return;
+    if (!window.fetch) return;
+    fetch('https://share.groupchaton.com/promos.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (P) {
+      if (!P || !P.promos) return;
+      try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), promos: P.promos })); } catch (e) {}
+      use(P.promos);
+    }).catch(function () {});
+  })();
   // ad blockers hide well-known names like promo-banner and cta-btn, so the cards are renamed
   var PICK_CLASS = { 'promo-banner': 'pk-img', 'promo-ic': 'pk-ic', 'promo-title': 'pk-title', 'promo-line': 'pk-line', 'cta-btn': 'pk-btn' };
   var picksMax = C.picksMax == null ? 2 : C.picksMax, picksShown = 0;
