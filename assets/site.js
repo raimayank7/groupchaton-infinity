@@ -317,7 +317,7 @@
   var shownHosts = {};
   function cardHost(n) {
     var a = n.querySelector && n.querySelector('a[href]');
-    try { return new URL(a.getAttribute('href'), location.href).hostname.replace(/^www\./, ''); } catch (e) { return ''; }
+    try { var x = new URL(a.getAttribute('href'), location.href), m = /^promo\.niveshsahayak\.in$/.test(x.hostname) && x.pathname.match(/^\/offers\/([a-z0-9]+)/); return m ? 'offer:' + m[1] : x.hostname.replace(/^www\./, ''); } catch (e) { return ''; }   // cards open their offer page (28 Dec 2026): the company is the first word of its name
   }
   function pickCard(where, extra) {
     if (NO_ADS) return null;
