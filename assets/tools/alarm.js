@@ -34,7 +34,7 @@ GCOTools.register('alarm', function (spot, T) {
     alarms.sort(function (a, b) { return a.t < b.t ? -1 : 1; }).forEach(function (a, i) {
       var on = h('input', { type: 'checkbox', checked: a.on ? true : null, 'aria-label': 'Alarm on' });
       on.addEventListener('change', function () { a.on = on.checked; if (a.on) a.next = nextFor(a); save(); drawList(); });
-      var left = a.on ? Math.max(0, a.next - Date.now()) : 0, hl = Math.floor(left / 36e5), ml = Math.ceil(left / 6e4) % 60;
+      var left = a.on ? Math.max(0, a.next - Date.now()) : 0, mins = Math.ceil(left / 6e4), hl = Math.floor(mins / 60), ml = mins % 60;
       listEl.appendChild(h('div', { style: 'display:flex;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)' }, [
         on, h('b', { text: a.t, style: 'font-size:22px;font-variant-numeric:tabular-nums' }),
         h('span', { style: 'flex:1;min-width:0' }, [h('span', { text: a.l || 'Alarm' }), h('small', { style: 'display:block;color:var(--muted)', text: (a.r ? 'Every day' : 'Once') + (a.on ? ' · rings in ' + (hl ? hl + ' h ' : '') + ml + ' min' : ' · off') })]),

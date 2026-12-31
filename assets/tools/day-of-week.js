@@ -11,7 +11,7 @@ GCOTools.register('day-of-week', function (spot, T) {
     var d = utc(inp.value); info.innerHTML = next.innerHTML = '';
     if (!d) { big.textContent = 'Pick a date'; return; }
     big.textContent = DAY[d.getUTCDay()];
-    var today = utc(iso(new Date())), diff = Math.round((d - today) / 864e5), start = Date.UTC(d.getUTCFullYear(), 0, 1), doy = Math.round((d - start) / 864e5) + 1;
+    var today = utc(iso(new Date())), diff = Math.round((d - today) / 864e5), start = new Date(d).setUTCMonth(0, 1), doy = Math.round((d - start) / 864e5) + 1;
     [[diff === 0 ? 'Today' : Math.abs(diff).toLocaleString() + ' days', diff === 0 ? '' : diff > 0 ? 'from now' : 'ago'], ['Day ' + doy, 'of the year'],
       [d.toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }), 'date']]
       .forEach(function (x) { info.appendChild(h('div', { 'class': 'tstat' }, [h('b', { text: x[0] }), h('span', { text: x[1] })])); });

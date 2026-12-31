@@ -25,7 +25,7 @@ GCOTools.register('calendar-reminder', function (spot, T) {
     var r = e.repeat === 'weekdays' ? 'FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR' : 'FREQ=' + e.repeat.toUpperCase();
     if (e.every > 1 && e.repeat !== 'weekdays') r += ';INTERVAL=' + e.every;
     if (e.ends === 'count' && e.count > 0) r += ';COUNT=' + e.count;
-    if (e.ends === 'until' && e.until) r += ';UNTIL=' + e.until.replace(/-/g, '') + 'T235959Z';
+    if (e.ends === 'until' && e.until) r += ';UNTIL=' + (e.allDay ? e.until.replace(/-/g, '') : utcStamp(zonedToUtc(e.until, '23:59', e.tz)));
     return r;
   }
   // end of the event: all-day events end the next day (calendar rule); timed events add the duration

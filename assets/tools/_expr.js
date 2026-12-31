@@ -149,7 +149,7 @@
           break;
         case 'fn':
           var args = n.args.map(c), fn = FN[n.n][1];
-          if (deg && TRIG[n.n]) return function (s) { var x = args[0](s), r = fn(x * D); return Math.abs(r) < 1e-15 ? 0 : (n.n === 'tan' || n.n === 'sec') && Math.abs(Math.cos(x * D)) < 1e-15 ? NaN : r; };
+          if (deg && TRIG[n.n]) return function (s) { var x = args[0](s), r = fn(x * D); return Math.abs(r) < 1e-15 ? 0 : ((n.n === 'tan' || n.n === 'sec') && Math.abs(Math.cos(x * D)) < 1e-15) || ((n.n === 'cot' || n.n === 'csc') && Math.abs(Math.sin(x * D)) < 1e-15) ? NaN : r; };
           if (deg && ATRIG[n.n]) return function (s) { return fn(args[0](s)) / D; };
           return function (s) { return fn.apply(null, args.map(function (a) { return a(s); })); };
       }

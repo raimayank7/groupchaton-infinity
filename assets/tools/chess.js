@@ -139,6 +139,7 @@ GCOTools.register('chess', function (spot, T) {
     if (!game || thinking) return;
     game.undo(); if (mode === 'cpu' && game.turn() !== human) game.undo();
     var h2 = game.history({ verbose: true }); last = h2[h2.length - 1] || null; sel = null; save(); draw();
+    if (mode === 'cpu' && !game.game_over() && game.turn() !== human) computer();
   }
   boardEl.addEventListener('click', function (e) { var c = e.target.closest('[data-sq]'); if (c) tap(c.getAttribute('data-sq')); });
   boardEl.addEventListener('keydown', function (e) {

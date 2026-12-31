@@ -28,7 +28,7 @@ GCOTools.register('csv-viewer', function (spot, T) {
     return out.filter(function (r) { return r.length > 1 || r[0] !== ''; });
   }
   function toCSV(data) { return data.map(function (r) { return r.map(function (v) { v = v == null ? '' : String(v); return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(','); }).join('\r\n'); }
-  function num(v) { var s = String(v).trim().replace(/[,\s]/g, '').replace(/^[₹$€£¥]/, ''); return s !== '' && isFinite(s) && /^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?%?$/i.test(s.replace(/%$/, '')) ? parseFloat(s) : null; }
+  function num(v) { var s = String(v).trim().replace(/[,\s]/g, '').replace(/^[₹$€£¥]/, ''); return s !== '' && isFinite(s.replace(/%$/, '')) && /^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?%?$/i.test(s.replace(/%$/, '')) ? parseFloat(s) : null; }
   function compare(a, b) { var x = num(a), y = num(b); if (x !== null && y !== null) return x - y; if (x !== null) return -1; if (y !== null) return 1; return String(a).localeCompare(String(b), undefined, { numeric: true, sensitivity: 'base' }); }
   var q = h('input', { type: 'search', placeholder: 'Search all columns…', 'aria-label': 'Search the table' });
   var hasHead = h('input', { type: 'checkbox', checked: true }), sheetSel = T.select([], ''), sheetField = T.field('Sheet', sheetSel);

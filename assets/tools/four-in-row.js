@@ -55,7 +55,7 @@ GCOTools.register('four-in-row', function (spot, T) {
     return picks[rnd(picks.length)];
   }
   var COLORS = ['', '#ef4444', '#facc15'], NAMES = ['', 'Red', 'Yellow'];
-  var b = [], turn = 1, over = false, mode = T.store.get('c4-mode', 'cpu'), level = T.store.get('c4-level', 'medium'), human = 1, cursor = 3, busy = false, firstHuman = true;
+  var b = [], turn = 1, over = false, mode = T.store.get('c4-mode', 'cpu'), level = T.store.get('c4-level', 'medium'), human = 1, cursor = 3, busy = false, firstHuman = true, wait = 0;
   var score2 = T.store.get('c4-score', { 1: 0, 2: 0, d: 0 });
   var grid = h('div', { tabindex: '0', role: 'group', 'aria-label': 'Four in a row board. Press 1 to 7, or arrows and Enter, to drop a disc.', style: 'display:grid;grid-template-columns:repeat(7,1fr);gap:5px;width:min(100%,460px);margin:0 auto;padding:8px;border-radius:16px;background:#1d4ed8;touch-action:manipulation' });
   var holes = [], arrows = h('div', { 'aria-hidden': 'true', style: 'display:grid;grid-template-columns:repeat(7,1fr);width:min(100%,460px);margin:0 auto;padding:0 8px;box-sizing:border-box;text-align:center;font-size:18px;color:var(--muted)' });
@@ -87,16 +87,17 @@ GCOTools.register('four-in-row', function (spot, T) {
     turn = 3 - turn;
     msg.textContent = mode === 'cpu' ? (turn === human ? 'Your turn' : 'Computer is thinking…') : NAMES[turn] + '’s turn';
     draw();
-    if (mode === 'cpu' && turn !== human) { busy = true; setTimeout(function () { busy = false; put(aiMove(b, turn, level)); }, 300); }
+    if (mode === 'cpu' && turn !== human) { busy = true; wait = setTimeout(function () { busy = false; put(aiMove(b, turn, level)); }, 300); }
     return true;
   }
   function humanDrop(c) { if (busy || over || (mode === 'cpu' && turn !== human)) return; cursor = c; put(c); }
   function reset() {
+    clearTimeout(wait); busy = false;
     b = []; for (var k = 0; k < R * C; k++) b.push(0);
     over = false; turn = 1; human = mode === 'cpu' ? (firstHuman ? 1 : 2) : 1;
     msg.textContent = mode === 'cpu' ? (human === 1 ? 'You are red and go first' : 'Computer (red) goes first') : 'Red goes first';
     draw();
-    if (mode === 'cpu' && human === 2) { busy = true; setTimeout(function () { busy = false; put(aiMove(b, 1, level)); }, 400); }
+    if (mode === 'cpu' && human === 2) { busy = true; wait = setTimeout(function () { busy = false; put(aiMove(b, 1, level)); }, 400); }
   }
   grid.addEventListener('keydown', function (e) {
     if (/^[1-7]$/.test(e.key)) { humanDrop(+e.key - 1); return; }

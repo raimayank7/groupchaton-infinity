@@ -15,7 +15,7 @@
   };
   var TAX = [['gst-intra', 'GST: CGST + SGST (same state)'], ['gst-inter', 'GST: IGST (other state)'], ['vat', 'VAT / sales tax'], ['none', 'No tax']];
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function iso(n) { var d = new Date(); d.setDate(d.getDate() + (n || 0)); return d.toISOString().slice(0, 10); }
+  function iso(n) { var d = new Date(); d.setDate(d.getDate() + (n || 0)); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); }
   function r2(n) { return Math.round(n * 100) / 100; }
 
   // all the money in one place, so the preview and our tests use the same numbers
@@ -203,7 +203,7 @@
       db = V.data();
       db.docs = db.docs.filter(function (d) { return d.no !== doc.no || d.type !== doc.type; });
       db.docs.push(JSON.parse(JSON.stringify(doc)));
-      var n = parseInt(String(doc.no).replace(/\D+/g, ''), 10);
+      var n = parseInt((String(doc.no).match(/(\d+)\D*$/) || [])[1], 10);
       if (n >= (db.next[doc.type] || 1)) db.next[doc.type] = n + 1;
       if (doc.buyer.name && !db.customers.some(function (c) { return c.name === doc.buyer.name; })) db.customers.push(JSON.parse(JSON.stringify(doc.buyer)));
       V.save(db); saved.ok('Saved ' + doc.no + '. The next number will be ' + TYPES[doc.type].pre + String(db.next[doc.type]).padStart(3, '0') + '.');

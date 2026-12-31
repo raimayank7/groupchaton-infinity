@@ -9,7 +9,7 @@ GCOTools.register('find-replace', function (spot, T) {
       count = 0;
       if (!o.find) return t;
       var src = o.rx ? o.find : o.find.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      if (o.word) src = '\\b(?:' + src + ')\\b';
+      if (o.word) src = '(?<![\\p{L}\\p{M}\\p{N}_])(?:' + src + ')(?![\\p{L}\\p{M}\\p{N}_])';
       var re;
       try { re = new RegExp(src, 'g' + (o.cs ? '' : 'i') + 'u'); } catch (e) { throw new Error('That pattern is not valid: ' + e.message); }
       count = (t.match(re) || []).length;

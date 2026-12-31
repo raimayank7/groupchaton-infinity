@@ -11,7 +11,7 @@
       var wk = 1 + Math.round(((th - Date.UTC(th.getUTCFullYear(), 0, 4)) / 864e5 - 3 + (new Date(Date.UTC(th.getUTCFullYear(), 0, 4)).getUTCDay() + 6) % 7) / 7);
       var saka = cal(d, 'indian'), sy = (saka.match(/(\d{4})/) || [])[1];
       return { rows: [['Day', d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })], ['ISO 8601', v.d], ['US style', d.toLocaleDateString('en-US', { timeZone: 'UTC' })],
-        ['UK / India style', ('0' + p[2]).slice(-2) + '/' + ('0' + p[1]).slice(-2) + '/' + p[0]], ['Day of the year', doy, 'int'], ['ISO week', p[0] + '-W' + ('0' + wk).slice(-2)],
+        ['UK / India style', ('0' + p[2]).slice(-2) + '/' + ('0' + p[1]).slice(-2) + '/' + p[0]], ['Day of the year', doy, 'int'], ['ISO week', th.getUTCFullYear() + '-W' + ('0' + wk).slice(-2)],
         ['Unix time (midnight UTC)', Math.round(d / 1000), function (n) { return String(n); }],
         ['Islamic (Hijri, Umm al-Qura)', cal(d, 'islamic-umalqura')], ['Hebrew', cal(d, 'hebrew')], ['Indian national (Saka)', saka],
         ['Vikram Samvat (year, about)', sy ? String(+sy + 135) : '—'], ['Persian (Solar Hijri)', cal(d, 'persian')], ['Chinese', cal(d, 'chinese', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })],

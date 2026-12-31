@@ -2,7 +2,7 @@
    Designed & Developed by Nivesh Sahayak. See LICENSE. */
 GCOTools.register('minify', function (spot, T) {
   function css(s) {
-    return s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{}:;,>+~])\s*/g, '$1').replace(/;}/g, '}').replace(/(^|[^\d])0(px|em|rem|%)/g, '$10').trim();
+    return s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{};,>~])\s*/g, '$1').replace(/:\s+/g, ':').replace(/;}/g, '}').replace(/(^|[^\d.])0(px|em|rem)\b/g, '$10').trim();
   }
   function html(s) {
     var keep = [];

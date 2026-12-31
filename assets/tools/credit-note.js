@@ -8,7 +8,7 @@ GCOTools.register('credit-note', function (spot, T) {
     debit: { name: 'Debit Note', pre: 'DN-', amt: 'Amount debited', reasons: ['Rate charged was too low', 'Additional charges (freight, packing)', 'Short tax charged', 'Extra quantity supplied'] } };
   var TAX = [['gst-intra', 'GST: CGST + SGST (same state)'], ['gst-inter', 'GST: IGST (other state)'], ['vat', 'VAT / sales tax'], ['none', 'No tax']];
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function iso(n) { var d = new Date(); d.setDate(d.getDate() + (n || 0)); return d.toISOString().slice(0, 10); }
+  function iso(n) { var d = new Date(); d.setDate(d.getDate() + (n || 0)); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); }
   function r2(n) { return Math.round(n * 100) / 100; }
   function totals(doc) {
     var t = { lines: [], taxable: 0, tax: 0, byRate: {} };

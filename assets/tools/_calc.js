@@ -40,7 +40,7 @@
     var m = rows.filter(function (r) { return r[2] === 'money' && typeof r[1] === 'number' && isFinite(r[1]); }).map(function (r) { return Math.abs(r[1]); });
     return m.length > 1 && m.some(function (n) { return n < 1000 && Math.round(n * 100) % 100 !== 0; }) && !m.some(function (n) { return n >= 100000; }) ? 2 : null;
   }
-  function todayPlus(d) { var t = new Date(); t.setDate(t.getDate() + d); return t.toISOString().slice(0, 10); }
+  function todayPlus(d) { var t = new Date(); t.setDate(t.getDate() + d); t.setMinutes(t.getMinutes() - t.getTimezoneOffset()); return t.toISOString().slice(0, 10); }
   function dateVal(v) {
     if (v === 'today') return todayPlus(0);
     if (typeof v === 'string' && /^[+-]\d+$/.test(v)) return todayPlus(+v);
@@ -162,7 +162,7 @@
       money: T.money, num: T.num,
       need: function (cond, msg) { if (!cond) throw new Error(msg); },
       pos: function (n, name) { if (!(n > 0)) throw new Error('Enter ' + name + ' (more than 0).'); return n; },
-      nums: function (s) { return String(s || '').split(/[\s,;]+/).map(Number).filter(function (n) { return !isNaN(n) && n !== null; }).filter(function (n, i, a) { return true; }); },
+      nums: function (s) { return String(s || '').split(/[\s,;]+/).filter(Boolean).map(Number).filter(function (n) { return !isNaN(n) && n !== null; }).filter(function (n, i, a) { return true; }); },
       date: function (s) { var d = new Date(s + 'T00:00:00'); if (isNaN(d)) throw new Error('Choose a date.'); return d; },
       days: function (a, b) { return Math.round((Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()) - Date.UTC(a.getFullYear(), a.getMonth(), a.getDate())) / 864e5); },
       fdate: function (d, o) { return d.toLocaleDateString(LANGX(), o || { weekday: 'short', year: 'numeric', month: 'long', day: 'numeric' }); },

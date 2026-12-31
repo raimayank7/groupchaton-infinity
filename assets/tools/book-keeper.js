@@ -79,7 +79,7 @@ GCOTools.register('book-keeper', function (spot, T) {
   }
   // the statement: opening balance, entries in the period, closing balance
   function statement(pid, from, to) {
-    var p = party(pid), open = bal(pid, from), run = open, rows = [], g = 0, r = 0;
+    var p = party(pid), open = from ? bal(pid, from) : 0, run = open, rows = [], g = 0, r = 0;
     db.tx.filter(function (x) { return x.p === pid && x.d >= from && x.d <= to; }).sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; }).forEach(function (x) {
       run += (x.g || 0) - (x.r || 0); g += x.g || 0; r += x.r || 0; rows.push([x.d, x.n || '', x.g || 0, x.r || 0, run]);
     });

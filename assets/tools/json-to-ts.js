@@ -25,7 +25,9 @@ GCOTools.register('json-to-ts', function (spot, T) {
       keys.forEach(function (k) {
         var have = objs.filter(function (o) { return k in o; }), vals = have.map(function (o) { return o[k]; }), sub;
         var oo = vals.filter(function (x) { return x && typeof x === 'object' && !Array.isArray(x); });
-        if (oo.length && oo.length === vals.filter(function (x) { return x !== null; }).length) sub = struct(oo, k);
+        var some = vals.filter(function (x) { return x !== null; });
+        if (oo.length && oo.length === some.length) sub = struct(oo, k);
+        else if (some.length > 1 && some.every(Array.isArray)) sub = infer([].concat.apply([], some), k);   /* one type for the items of every list */
         else sub = vals.map(function (x) { return infer(x, k); }).reduce(merge);
         var nullable = vals.some(function (x) { return x === null; });
         if (sub.k === 'null') nullable = true;

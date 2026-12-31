@@ -81,7 +81,7 @@ GCOTools.register('certificate', function (spot, T) {
         status.progress(0, 'Making ' + list.length + ' certificates…');
         each(function (c, n, i, all) { status.progress((i + 1) / all, 'Made ' + (i + 1) + ' of ' + all); return T.canvasBlob(c, 'image/png').then(function (b) { return { name: (i + 1) + '-' + slug(n) + '.png', blob: b }; }); })
           .then(function (items) { return T.zip(items); }).then(function (z) { T.download(z, 'certificates.zip'); status.ok(list.length + ' certificates saved in one ZIP.'); }, function (e) { status.error(e); });
-      } else T.canvasBlob(cv, 'image/png').then(function (b) { T.download(b, slug(st.name) + '-certificate.png'); });
+      } else each(function (c, n) { return T.canvasBlob(c, 'image/png').then(function (b) { T.download(b, slug(n) + '-certificate.png'); }); });
     } }),
       T.button('Print / Save as PDF', { onclick: function () {
         var w = window.open('', '_blank'); if (!w) return;

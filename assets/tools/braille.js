@@ -3,12 +3,12 @@
 GCOTools.register('braille', function (spot, T) {
   var L = 'a⠁b⠃c⠉d⠙e⠑f⠋g⠛h⠓i⠊j⠚k⠅l⠇m⠍n⠝o⠕p⠏q⠟r⠗s⠎t⠞u⠥v⠧w⠺x⠭y⠽z⠵,⠂;⠆:⠒.⠲!⠖?⠦\'⠄-⠤', B = {}, R = {};
   for (var i = 0; i < L.length; i += 2) { B[L[i]] = L[i + 1]; R[L[i + 1]] = L[i]; }
-  var CAP = '⠠', NUM = '⠼', DIG = 'jabcdefghi';   // digits 1–9, 0 use the letters a–j after the number sign
+  var CAP = '⠠', NUM = '⠼', DIG = 'jabcdefghi', LET = '⠰';   // LET: the letters a-j right after a number   // digits 1–9, 0 use the letters a–j after the number sign
   function enc(s) {
     var out = '', inNum = false;
     Array.from(s).forEach(function (c) {
       if (/[0-9]/.test(c)) { if (!inNum) { out += NUM; inNum = true; } out += B[DIG[+c]]; return; }
-      if (inNum && c !== '.' && c !== ',') inNum = false;
+      if (inNum && c !== '.' && c !== ',') { if (/[a-j]/.test(c)) out += LET; inNum = false; }
       if (/[A-Z]/.test(c)) out += CAP + B[c.toLowerCase()];
       else out += B[c] || c;
     });
@@ -17,7 +17,8 @@ GCOTools.register('braille', function (spot, T) {
   function dec(s) {
     var out = '', cap = false, num = false;
     Array.from(s).forEach(function (c) {
-      if (c === CAP) { cap = true; return; }
+      if (c === CAP) { cap = true; num = false; return; }
+      if (c === LET) { num = false; return; }
       if (c === NUM) { num = true; return; }
       var x = R[c];
       if (x === undefined) { out += c === '⠀' ? ' ' : c; if (/\s/.test(c)) num = false; return; }

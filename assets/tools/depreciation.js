@@ -7,7 +7,7 @@ GCOTools.engine('calc', 'depreciation', {
     X.pos(v.n, 'the useful life'); var rows = [], bv = v.c, first = 0;
     var rate = v.m === 'wdv' ? (v.p > 0 ? v.p / 100 : 1 - Math.pow(Math.max(v.s, 1) / v.c, 1 / v.n)) : v.m === 'ddb' ? 2 / v.n : 0;
     for (var y = 1; y <= Math.ceil(v.n); y++) {
-      var d = v.m === 'sl' ? (v.c - v.s) / v.n : Math.min(bv * rate, Math.max(0, bv - v.s));
+      var d = v.m === 'sl' ? Math.min((v.c - v.s) / v.n, Math.max(0, bv - v.s)) : Math.min(bv * rate, Math.max(0, bv - v.s));
       if (v.m !== 'sl' && y === Math.ceil(v.n)) d = Math.max(0, bv - v.s);
       bv -= d; if (y === 1) first = d; rows.push([String(y), X.money(d), X.money(bv)]);
     }

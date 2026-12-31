@@ -135,7 +135,7 @@ GCOTools.register('body-parts', function (spot, T) {
     '<path data-part="nose" d="M100 70 L94 86 L106 86 Z" fill="#e8a87c"/>' +
     '<path data-part="mouth" d="M84 94 Q100 110 116 94 Q100 102 84 94 Z" fill="#dc2626"/>' +
     '</g></svg>';
-  var lang = 'en', fig = h('div', { style: 'line-height:0;display:grid;justify-items:center' }), label = h('div', { 'class': 'kword', 'data-out': '', 'aria-live': 'polite', text: 'Tap a body part' }), what = h('p', { style: 'margin:0;min-height:24px' }), target = null, score = 0;
+  var lang = 'en', fig = h('div', { style: 'line-height:0;display:grid;justify-items:center' }), label = h('div', { 'class': 'kword', 'data-out': '', 'aria-live': 'polite', text: 'Tap a body part' }), what = h('p', { style: 'margin:0;min-height:24px' }), target = null, score = 0, timer = 0;
   fig.innerHTML = BODY;
   function name(p) { return lang === 'hi' ? p[2] : p[1]; }
   function sayPart(p, extra) { if (lang === 'hi') K.say(p[2], 'hi-IN', { fallback: p[1] }); else K.say(p[1] + '. ' + (extra || '')); }
@@ -144,14 +144,15 @@ GCOTools.register('body-parts', function (spot, T) {
     var el = e.target.closest && e.target.closest('[data-part]'); if (!el) return;
     var p = part(el.getAttribute('data-part')); light(p[0]);
     if (target) {
-      if (p[0] === target[0]) { score++; label.textContent = K.praise() + ' That is the ' + name(p) + '.'; K.say('Yes! ' + p[1]); setTimeout(ask, 1500); }
+      if (timer) return;   /* already counted: the next question is coming */
+      if (p[0] === target[0]) { score++; label.textContent = K.praise() + ' That is the ' + name(p) + '.'; K.say('Yes! ' + p[1]); timer = setTimeout(ask, 1500); }
       else { label.textContent = 'That is the ' + name(p) + '. Find the ' + name(target) + '!'; sayPart(p); }
       what.textContent = 'Score: ' + score; return;
     }
     label.textContent = name(p) + (lang === 'hi' ? ' · ' + p[1] : ' · ' + p[2]); what.textContent = p[3]; sayPart(p, p[3]);
   });
-  function ask() { target = K.pick(PARTS); light(''); label.textContent = 'Touch the ' + name(target) + '!'; if (lang === 'hi') K.say(target[2] + ' कहाँ है?', 'hi-IN', { fallback: 'Touch the ' + target[1] }); else K.say('Touch the ' + target[1]); }
-  var gameBtn = T.button('🎯 Play “Touch the…”', { primary: true, onclick: function () { if (target) { target = null; gameBtn.textContent = '🎯 Play “Touch the…”'; label.textContent = 'Tap a body part'; what.textContent = ''; light(''); return; } score = 0; what.textContent = 'Score: 0'; gameBtn.textContent = '■ Stop the game'; ask(); } });
+  function ask() { clearTimeout(timer); timer = 0; target = K.pick(PARTS); light(''); label.textContent = 'Touch the ' + name(target) + '!'; if (lang === 'hi') K.say(target[2] + ' कहाँ है?', 'hi-IN', { fallback: 'Touch the ' + target[1] }); else K.say('Touch the ' + target[1]); }
+  var gameBtn = T.button('🎯 Play “Touch the…”', { primary: true, onclick: function () { if (target) { clearTimeout(timer); timer = 0; target = null; gameBtn.textContent = '🎯 Play “Touch the…”'; label.textContent = 'Tap a body part'; what.textContent = ''; light(''); return; } score = 0; what.textContent = 'Score: 0'; gameBtn.textContent = '■ Stop the game'; ask(); } });
   var SENSES = [['👀', 'sight', 'eyes', 'We see colours, shapes and light.'], ['👂', 'hearing', 'ears', 'We hear music, voices and birds.'], ['👃', 'smell', 'nose', 'We smell flowers and food.'],
     ['👅', 'taste', 'tongue', 'We taste sweet, salty, sour and bitter.'], ['✋', 'touch', 'skin', 'Our skin feels hot, cold, soft and rough.']];
   var senses = h('div', { 'class': 'tkv' }, SENSES.map(function (s) { return h('div', { style: 'grid-template-columns:48px minmax(0,1fr) auto' }, [h('span', { style: 'font-size:30px', text: s[0] }),

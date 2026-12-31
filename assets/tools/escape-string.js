@@ -3,7 +3,7 @@
 GCOTools.register('escape-string', function (spot, T) {
   var HTML = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
   var F = {
-    json: [function (s) { return JSON.stringify(s).slice(1, -1); }, function (s) { return JSON.parse('"' + s.replace(/(^|[^\\])"/g, '$1\\"') + '"'); }],
+    json: [function (s) { return JSON.stringify(s).slice(1, -1); }, function (s) { return JSON.parse('"' + s.replace(/\\[\s\S]|"/g, function (m) { return m === '"' ? '\\"' : m; }) + '"'); }],
     js: [function (s) { return s.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '\\"').replace(/`/g, '\\`').replace(/\n/g, '\\n').replace(/\r/g, '\\r').replace(/\t/g, '\\t').replace(/\$\{/g, '\\${'); },
       function (s) { return s.replace(/\\(u\{[0-9a-fA-F]+\}|u[0-9a-fA-F]{4}|x[0-9a-fA-F]{2}|[\s\S])/g, function (m, c) {
         if (c[0] === 'u') return String.fromCodePoint(parseInt(c.replace(/[u{}]/g, ''), 16));

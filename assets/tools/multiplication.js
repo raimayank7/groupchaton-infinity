@@ -30,17 +30,17 @@ GCOTools.register('multiplication', function (spot, T) {
   var lo = h('input', { type: 'number', min: '1', max: '100', value: '2' }), hi = h('input', { type: 'number', min: '1', max: '100', value: '9' });
   var qText = h('div', { style: 'font:800 34px/1.2 var(--ui);text-align:center' }), ans = h('input', { type: 'number', inputmode: 'numeric', placeholder: 'Answer', 'aria-label': 'Your answer', style: 'font-size:22px;text-align:center' });
   var fb = h('p', { 'class': 'tnote', style: 'text-align:center;font-weight:600' }), quiz = h('div', { style: 'display:grid;gap:10px', hidden: true }, [qText, ans, T.row([T.button('Check', { primary: true, onclick: check })]), fb]);
-  var qs = [], qi = 0, score = 0, t0 = 0;
+  var qs = [], qi = 0, score = 0, t0 = 0, waiting = 0;
   function startQuiz() {
     var a = Math.round(+lo.value), b = Math.round(+hi.value); if (!(a >= 1 && b >= a && b <= 100)) return status.error('Choose tables from 1 to 100 (from ≤ to).');
-    status.clear(); qs = questions(a, b, 10); qi = 0; score = 0; t0 = Date.now(); quiz.hidden = false; next();
+    status.clear(); clearTimeout(waiting); waiting = 0; qs = questions(a, b, 10); qi = 0; score = 0; t0 = Date.now(); quiz.hidden = false; next();
   }
   function next() { if (qi >= qs.length) { var s = Math.round((Date.now() - t0) / 1000); qText.textContent = 'Score: ' + score + ' / ' + qs.length; fb.textContent = (score === qs.length ? '🌟 Perfect! ' : score >= 7 ? '👍 Well done! ' : '💪 Keep practising! ') + 'Time: ' + s + ' seconds.'; ans.hidden = true; return; } ans.hidden = false; qText.textContent = qs[qi][0] + ' × ' + qs[qi][1] + ' = ?'; ans.value = ''; ans.focus(); }
   function check() {
-    if (qi >= qs.length || ans.value === '') return;
+    if (waiting || qi >= qs.length || ans.value === '') return;
     var q = qs[qi], ok = +ans.value === q[0] * q[1];
     if (ok) score++; fb.textContent = ok ? '✅ Correct!' : '❌ ' + q[0] + ' × ' + q[1] + ' = ' + q[0] * q[1]; fb.style.color = ok ? '#16a34a' : '#dc2626';
-    qi++; setTimeout(next, ok ? 500 : 1400);
+    qi++; waiting = setTimeout(function () { waiting = 0; next(); }, ok ? 500 : 1400);
   }
   ans.addEventListener('keydown', function (e) { if (e.key === 'Enter') check(); });
   spot.appendChild(T.card([h('div', { 'class': 'tgrid2' }, [T.field('Table of', num), T.field('Up to', upto)]), status.el, out,
